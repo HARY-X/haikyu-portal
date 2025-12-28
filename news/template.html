@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>記事詳細 - haikyu.com</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="area-nav">
+    <a href="../index.html">⬅️ トップに戻る</a>
+</div>
+
+<div class="wrapper" style="justify-content: center;">
+    <div class="col-center" style="max-width: 800px;">
+        
+        <div class="article-container">
+            <div class="article-header">
+                <span id="js-cat-label" style="background:#2c4a8d; color:white; padding:4px 10px; font-weight:bold; font-size:12px; border-radius:4px;">カテゴリ</span>
+                <h1 id="js-article-title" class="article-title">記事タイトル読み込み中...</h1>
+                <div class="article-meta">
+                    <span id="js-article-date">2025/12/28</span>
+                    
+                    <button class="delete-article-btn" onclick="deleteArticle()">
+                        🗑️ この記事を削除する
+                    </button>
+                </div>
+            </div>
+
+            <img id="js-article-img" src="" style="width:100%; max-height:400px; object-fit:cover; margin-bottom:30px; display:none; border-radius:4px;">
+
+            <div id="js-article-content" class="article-body">
+                読み込み中...
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="../js/ai_news.js"></script>
+<script>
+let currentArticleId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    currentArticleId = parseInt(id);
+
+    if (!id || typeof aiNewsData === 'undefined') {
+        document.getElementById('js-article-content').innerHTML = "<p>記事が見つかりません。</p>";
+        return;
+    }
+
+    const article = aiNewsData.find(a => a.id == id);
+    if (article) {
+        document.title = article.title + " - haikyu.com";
+        document.getElementById('js-cat-label').textContent = article.category;
+        document.getElementById('js-article-title').textContent = article.title;
+        document.getElementById('js-article-content').innerHTML = article.content;
+        
+        if(article.img) {
+            const img = document.getElementById('js-article-img');
+            img.src = article.img;
+            img.style.display = 'block';
+        }
+    } else {
+        document.getElementById('js-article-content').innerHTML = "<p>削除されたか、存在しない記事です。</p>";
+    }
+});
+
+// 削除機能
+function deleteArticle() {
+    if(!currentArticleId) return;
+    if(confirm("本当にこの記事を削除しますか？\n（トップページから消えます）")) {
+        // ローカルストレージに削除IDを保存
+        let deleted = JSON.parse(localStorage.getItem('deleted_articles') || '[]');
+        deleted.push(currentArticleId);
+        localStorage.setItem('deleted_articles', JSON.stringify(deleted));
+        
+        alert("記事を削除しました。トップページに戻ります。");
+        window.location.href = "../index.html";
+    }
+}
+</script>
+
+</body>
+</html>

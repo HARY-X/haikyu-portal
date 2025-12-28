@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>タイムライン - haikyu.com</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* 日記モード切り替えスイッチ */
+        .mode-switch { font-size:11px; color:#1d9bf0; cursor:pointer; margin-left:10px; }
+        .mode-switch:hover { text-decoration:underline; }
+    </style>
+</head>
+<body>
+
+<div class="area-nav">
+    <a href="../index.html">TOP</a> <span>宮城</span> <span>東京</span>
+</div>
+
+<div class="wrapper">
+    <div class="col-left">
+        <div class="logo-area"><h1 style="font-size:20px; margin:0;">haikyu.com</h1></div>
+        <div class="side-menu">
+            <div class="side-header">メニュー</div>
+            <a href="../index.html" class="side-link">🏠 トップ</a>
+            <a href="index.html" class="side-link" style="font-weight:bold; color:#1d9bf0; background:#f0f7ff;">📱 Timeline (X)</a>
+            <a href="../game/index.html" class="side-link">🎮 ゲーム攻略 (FLY HIGH)</a>
+            <a href="../match/index.html" class="side-link">📷 試合速報</a>
+            <a href="../quote/index.html" class="side-link">💬 名台詞集</a>
+        </div>
+        <div class="side-menu">
+            <div class="side-header">いまどうしてる？</div>
+            <div style="padding:10px; font-size:11px;">
+                <div style="font-weight:bold;">#ハイキュー</div><div style="color:#666;">5.8万件のポスト</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-center">
+        <div class="x-container">
+            <div class="x-header">
+                <div class="x-header-top">
+                    <div class="x-header-title" onclick="window.scrollTo(0,0);">ホーム</div>
+                    <button class="trash-btn" id="js-delete-all" title="全削除">
+                        <svg viewBox="0 0 24 24"><path d="M16 6V4.5C16 3.12 14.88 2 13.5 2h-3C9.11 2 8 3.12 8 4.5V6H3v2h1.06l1.38 11.06C5.59 20.61 6.89 22 8.5 22h7c1.61 0 2.91-1.39 3.06-2.94L19.94 8H21V6h-5zM10 4.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5V6h-4V4.5zm8.44 14.3c-.04.43-.4.7-.84.7h-7c-.44 0-.8-.27-.84-.7L8.41 8h7.18l-1.15 10.8z"/></svg>
+                    </button>
+                </div>
+                <div class="x-header-tabs">
+                    <div class="x-header-tab active">おすすめ</div>
+                    <div class="x-header-tab">フォロー中</div>
+                </div>
+            </div>
+            
+            <div class="x-input-area">
+                <div class="x-input-row">
+                    <img src="https://placehold.co/100x100/2c4a8d/fff?text=YOU" class="x-my-icon">
+                    <div class="x-input-wrapper">
+                        <input type="text" id="js-x-title" class="x-title-input" placeholder="タイトルを入力 (例: 今日の部活)">
+                        
+                        <textarea class="x-textarea" id="js-x-input" placeholder="いまどうしてる？"></textarea>
+                    </div>
+                </div>
+                
+                <div class="x-actions">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="color:#1d9bf0; font-size:18px; cursor:pointer;">🖼️ 📊</span>
+                        <select id="js-x-mood" class="x-mood-select">
+                            <option value="">気分 --</option>
+                            <option value="😀">😀 最高</option>
+                            <option value="😤">😤 やる気</option>
+                            <option value="😭">😭 泣</option>
+                            <option value="🏐">🏐 バレー</option>
+                            <option value="😴">😴 眠い</option>
+                        </select>
+                        <span class="mode-switch" onclick="toggleDiaryMode()">📝 日記モード</span>
+                    </div>
+                    <button class="x-btn" id="js-x-submit">ポストする</button>
+                </div>
+            </div>
+            
+            <div id="js-x-feed" class="x-feed"></div>
+        </div>
+    </div>
+    
+    <div class="col-right">
+        <div class="side-menu"><div class="side-header">おすすめユーザー</div><div style="padding:10px;"><div style="font-weight:bold;">烏野高校排球部OB会</div><div style="color:#666; font-size:11px;">@karasuno_ob</div></div></div>
+    </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/ai_news.js"></script>
+<script src="../js/ai_tweets.js"></script>
+<script src="../js/main.js"></script>
+<script>
+    // 日記モード切り替え用スクリプト
+    function toggleDiaryMode() {
+        const titleInput = document.getElementById('js-x-title');
+        titleInput.classList.toggle('active');
+        if(titleInput.classList.contains('active')) {
+            titleInput.focus();
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ハイフラ攻略Wiki - haikyu.com</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="area-nav">
+    <a href="../index.html">TOP</a> <span>宮城</span> <span>東京</span> <span>ゲーム攻略</span>
+</div>
+
+<div class="wrapper">
+    <div class="col-left">
+        <div class="logo-area" style="background:linear-gradient(135deg, #ff9900, #ff5500);">
+            <h1 style="font-size:20px; margin:0;">FLY HIGH</h1>
+            <div style="font-size:10px;">攻略Wiki by haikyu.com</div>
+        </div>
+
+        <div class="side-menu">
+            <div class="side-header">攻略メニュー</div>
+            <a href="#" class="side-link" style="font-weight:bold; color:#f60;">🏆 最強キャラランキング</a>
+            <a href="#" class="side-link">♻️ リセマラ当たり</a>
+            <a href="#" class="side-link">📅 イベント速報</a>
+            <a href="#" class="side-link">🔰 初心者ガイド</a>
+            <a href="#" class="side-link">🏐 キャラクター図鑑</a>
+            <a href="#" class="side-link">🏫 学校・チーム編成</a>
+            <a href="#" class="side-link">⚔️ 練習試合(PvP)</a>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">掲示板</div>
+            <a href="#" class="side-link">雑談掲示板</a>
+            <a href="#" class="side-link">フレンド募集</a>
+            <a href="#" class="side-link">サークル募集</a>
+        </div>
+    </div>
+
+    <div class="col-center">
+        <div class="wiki-header">
+            <h2 style="margin:0; text-shadow:1px 1px 0 rgba(0,0,0,0.2);">ハイキュー!! FLY HIGH 攻略まとめ</h2>
+            <p style="margin:5px 0 0; font-size:12px; opacity:0.9;">リセマラ、最強ランキング、イベント情報を最速でお届け！</p>
+        </div>
+
+        <div class="wiki-menu-grid">
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">🏆</span>最強ランク</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">♻️</span>リセマラ</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">📅</span>イベント</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">❓</span>Q&A</a>
+        </div>
+
+        <div class="side-menu">
+            <div class="side-header" style="background:#fffcf0; border-left:5px solid #f60; color:#f60;">
+                👑 現環境の最強キャラ (Tier List)
+            </div>
+            <div id="js-tier-list" style="padding:10px;"></div>
+            <div style="text-align:right; padding:5px 10px;">
+                <a href="#" style="font-size:11px;">ランキング詳細を見る &gt;</a>
+            </div>
+        </div>
+
+        <div class="side-menu">
+            <div class="side-header">📚 新着攻略記事</div>
+            <div id="js-guide-list"></div>
+        </div>
+    </div>
+
+<div class="col-center">
+        <div class="wiki-header">
+            <h2 style="margin:0; text-shadow:1px 1px 0 rgba(0,0,0,0.2);">ハイキュー!! FLY HIGH 攻略まとめ</h2>
+            <div style="margin-top:5px; font-size:11px; opacity:0.9;">
+                <span style="background:rgba(255,255,255,0.2); padding:2px 5px; border-radius:3px;">現在: Ver 1.2.0</span>
+                <span style="margin-left:10px;">次メンテ: 1/15 14:00〜</span>
+            </div>
+        </div>
+
+        <div class="wiki-menu-grid">
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">🏆</span>最強ランク</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">♻️</span>リセマラ</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">📅</span>イベント</a>
+            <a href="#" class="wiki-menu-btn"><span class="wiki-icon">❓</span>Q&A</a>
+        </div>
+
+        <div class="wiki-section-title">
+            <span>🔥 開催中のイベント・ガチャ</span>
+            <a href="#" class="wiki-more-link">一覧へ &gt;</a>
+        </div>
+        <div id="js-event-grid" class="wiki-banner-grid"></div>
+
+        <div class="side-menu">
+            <div class="side-header" style="background:#fffcf0; border-left:5px solid #f60; color:#f60;">
+                👑 現環境の最強キャラ (Tier List)
+            </div>
+            <div id="js-tier-list" style="padding:10px;"></div>
+            <div style="text-align:right; padding:5px 10px;">
+                <a href="#" style="font-size:11px;">ランキング詳細を見る &gt;</a>
+            </div>
+        </div>
+
+        <div class="wiki-section-title">
+            <span>🏐 キャラクター図鑑</span>
+            <a href="#" class="wiki-more-link">全キャラ一覧 &gt;</a>
+        </div>
+        <div id="js-char-db" class="wiki-char-grid"></div>
+
+        <div class="side-menu">
+            <div class="side-header">📚 新着攻略記事</div>
+            <div id="js-guide-list"></div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/game_data.js"></script>
+<script src="../js/ai_game_guide.js"></script> <script src="../js/game.js"></script>
+</body>
+</html>

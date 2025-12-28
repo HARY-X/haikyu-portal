@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>選手名鑑 - haikyu.com</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .pro-card-img { cursor: pointer; transition: opacity 0.2s; object-fit: cover; }
+        .pro-card-img:hover { opacity: 0.8; box-shadow: 0 0 10px rgba(255, 153, 0, 0.6); }
+        .reset-btn { font-size: 10px; color: #999; text-decoration: underline; cursor: pointer; display: inline-block; margin-top: 5px; }
+        
+        /* 新しいデータ表示エリア */
+        .pro-data-row { display: flex; font-size: 11px; margin-top: 5px; border-top: 1px dashed #eee; padding-top: 5px; color: #555; }
+        .pro-data-item { flex: 1; text-align: center; border-right: 1px solid #eee; }
+        .pro-data-item:last-child { border-right: none; }
+        .pro-data-label { font-size: 9px; color: #999; display: block; }
+        .pro-quote { 
+            font-size: 11px; color: #333; font-style: italic; background: #f9f9f9; 
+            padding: 5px; margin-top: 5px; border-radius: 4px; text-align: center;
+            border-left: 3px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="area-nav">
+    <a href="../index.html">TOP</a> <span>宮城</span> <span>東京</span> <a href="player.html" style="font-weight:bold; color:#f60;">選手名鑑</a>
+</div>
+
+<div class="wrapper">
+    <div class="col-left">
+        <div class="logo-area">
+            <h1 style="font-size:20px; margin:0;">haikyu.com</h1>
+            <div style="font-size:10px;">DATABASE</div>
+        </div>
+        <div class="side-menu">
+            <div class="side-header">名鑑メニュー</div>
+            <a href="#" class="side-link" onclick="filterPlayers('all')">📚 全選手一覧</a>
+            <a href="#" class="side-link" onclick="filterPlayers('烏野')">☀️ 烏野高校</a>
+            <a href="#" class="side-link" onclick="filterPlayers('青城')">🌿 青葉城西</a>
+            <a href="#" class="side-link" onclick="filterPlayers('音駒')">🐈 音駒高校</a>
+            <a href="#" class="side-link" onclick="filterPlayers('梟谷')">🦉 梟谷学園</a>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">画像設定</div>
+            <div style="padding:10px; font-size:11px;">
+                <p>アイコンをクリックして画像をアップロードできます。</p>
+                <div id="save-msg" style="color:green; font-weight:bold; display:none;">保存しました！</div>
+                <div id="error-msg" style="color:red; display:none;">容量オーバーです</div>
+                <span class="reset-btn" onclick="resetAllImages()">⚠️ 画像リセット</span>
+            </div>
+        </div>
+        <div style="background:#fff; padding:10px; border:1px solid #ccc; margin-bottom:10px;">
+            <input type="text" id="player-search-input" placeholder="選手名検索..." style="width:90%; padding:5px;">
+        </div>
+    </div>
+
+    <div class="col-center">
+        <h2 style="border-left:5px solid #f60; padding-left:10px; margin-top:0;">注目選手データベース</h2>
+        <div id="js-player-grid" class="player-grid"></div>
+    </div>
+</div>
+
+<input type="file" id="file-uploader" accept="image/*" style="display: none;">
+
+<script src="../js/player_data_auto.js"></script>
+<script>
+    let currentUploadId = null;
+    const STORAGE_KEY = 'haikyu_custom_images_v2'; // キーを変更してリフレッシュ
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if(typeof playerData !== 'undefined') renderPlayers(playerData);
+        else document.getElementById('js-player-grid').innerHTML = '<div style="padding:20px;">データなし。python/player_manager.pyを実行してください</div>';
+
+        document.getElementById('player-search-input').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            renderPlayers(playerData.filter(p => p.name.includes(term) || p.school.includes(term)));
+        });
+
+        // ファイル選択時の処理 (圧縮ロジック入り)
+        document.getElementById('file-uploader').addEventListener('change', function(e) {
+            if (this.files && this.files[0] && currentUploadId !== null) {
+                const file = this.files[0];
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    // 画像を圧縮する
+                    compressImage(evt.target.result, 300, 300, (compressedBase64) => {
+                        // 1. 画面更新
+                        const imgEl = document.getElementById(`img-${currentUploadId}`);
+                        if(imgEl) imgEl.src = compressedBase64;
+                        // 2. 保存
+                        saveCustomImage(currentUploadId, compressedBase64);
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+            this.value = '';
+        });
+    });
+
+    // 画像圧縮関数 (Canvas使用)
+    function compressImage(base64, maxWidth, maxHeight, callback) {
+        const img = new Image();
+        img.src = base64;
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            // アスペクト比を維持してリサイズ
+            if (width > height) {
+                if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+            } else {
+                if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            // JPEG形式で圧縮 (品質0.7)
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            callback(dataUrl);
+        };
+    }
+
+    function filterPlayers(school) {
+        if (school === 'all') renderPlayers(playerData);
+        else renderPlayers(playerData.filter(p => p.school.includes(school)));
+    }
+
+    function renderPlayers(data) {
+        const container = document.getElementById('js-player-grid');
+        container.innerHTML = '';
+        if (data.length === 0) { container.innerHTML = '<div>該当なし</div>'; return; }
+
+        const customImages = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+        data.forEach((p) => {
+            const cardId = `chart-${p.id}`;
+            const displayImg = customImages[p.id] ? customImages[p.id] : p.img;
+            // 名言がない場合のフォールバック
+            const quote = p.quote || "バレーは常に上を向くスポーツだ"; 
+            const height = p.height || "???cm";
+            const weight = p.weight || "??kg";
+
+            const html = `
+                <div class="pro-card" style="border-top: 4px solid ${p.color};">
+                    <div class="pro-card-header">
+                        <img src="${displayImg}" class="pro-card-img" id="img-${p.id}" onclick="triggerUpload(${p.id})" title="画像を変更">
+                        <div class="pro-card-info">
+                            <div class="pro-card-school" style="background:${p.color}">${p.school}</div>
+                            <div class="pro-card-name">${p.name}</div>
+                            <div class="pro-data-row">
+                                <div class="pro-data-item"><span class="pro-data-label">身長</span>${height}</div>
+                                <div class="pro-data-item"><span class="pro-data-label">体重</span>${weight}</div>
+                                <div class="pro-data-item"><span class="pro-data-label">学年</span>${p.year}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pro-card-body">
+                        <div style="position:relative; height:150px; width:100%;">
+                            <canvas id="${cardId}"></canvas>
+                        </div>
+                        <div class="pro-quote" style="border-color:${p.color}">
+                            「${quote}」
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+
+            const ctx = document.getElementById(cardId).getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['パワー', 'バネ', 'スタミナ', '頭脳', '技術', 'スピード'],
+                    datasets: [{
+                        label: '能力', data: [p.stats.power, p.stats.jump, p.stats.stamina, p.stats.brain, p.stats.technique, p.stats.speed],
+                        backgroundColor: p.color + '40', borderColor: p.color, borderWidth: 2, pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { r: { min: 0, max: 6, ticks: { display: false }, pointLabels: { font:{size:9} } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+    }
+
+    function triggerUpload(id) {
+        currentUploadId = id;
+        document.getElementById('file-uploader').click();
+    }
+
+    function saveCustomImage(id, base64) {
+        try {
+            const customImages = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            customImages[id] = base64;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(customImages));
+            
+            // 成功メッセージ
+            const msg = document.getElementById('save-msg');
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 2000);
+        } catch (e) {
+            console.error("Storage Full", e);
+            document.getElementById('error-msg').style.display = 'block';
+        }
+    }
+
+    function resetAllImages() {
+        if(confirm("カスタム画像をリセットしますか？")) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+    }
+</script>
+</body>
+</html>

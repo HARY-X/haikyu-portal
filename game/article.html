@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>記事詳細 - ハイフラ攻略Wiki</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="area-nav">
+    <a href="../index.html">TOP</a> <span>宮城</span> <span>東京</span> <a href="index.html">ゲーム攻略</a>
+</div>
+
+<div class="wrapper">
+    <div class="col-left">
+        <div class="logo-area" style="background:linear-gradient(135deg, #ff9900, #ff5500);">
+            <h1 style="font-size:20px; margin:0;">FLY HIGH</h1>
+            <div style="font-size:10px;">攻略Wiki by haikyu.com</div>
+        </div>
+        <div class="side-menu">
+            <div class="side-header">攻略メニュー</div>
+            <a href="index.html" class="side-link" style="font-weight:bold;">🔙 Wikiトップへ戻る</a>
+            <a href="#" class="side-link">🏆 最強キャラランキング</a>
+            <a href="#" class="side-link">♻️ リセマラ当たり</a>
+        </div>
+    </div>
+
+    <div class="col-center">
+        <div style="font-size:10px; color:#666; margin-bottom:10px;">
+            <a href="index.html">Wikiトップ</a> &gt; 記事詳細
+        </div>
+
+        <div style="background:#fff; padding:20px; border:1px solid #ddd; border-radius:5px;">
+            <span id="js-cat-label" style="background:#f60; color:white; padding:2px 8px; font-size:11px; border-radius:3px;">カテゴリ</span>
+            <h1 id="js-article-title" style="margin:10px 0; font-size:22px; border-bottom:2px solid #eee; padding-bottom:10px;">記事タイトル読み込み中...</h1>
+            <div style="font-size:11px; color:#999; margin-bottom:20px; text-align:right;">
+                更新日: <span id="js-article-date">--/--</span>
+            </div>
+
+            <img id="js-article-img" src="" style="width:100%; max-height:300px; object-fit:cover; border-radius:5px; margin-bottom:20px; display:none;">
+
+            <div id="js-article-content" style="line-height:1.8; font-size:14px;">
+                読み込み中...
+            </div>
+            
+            <hr style="margin:30px 0; border:none; border-top:1px dashed #ccc;">
+            <p style="text-align:center; font-size:12px; color:#888;">(C) haikyu.com 攻略班</p>
+        </div>
+    </div>
+
+    <div class="col-right">
+        <div class="side-menu">
+            <div class="side-header">関連リンク</div>
+            <a href="index.html" class="side-link">他の記事を読む</a>
+        </div>
+    </div>
+</div>
+
+<script src="../js/game_data.js"></script>
+<script src="../js/ai_game_guide.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. URLからIDを取得 (?id=12345)
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    if (!id) {
+        document.getElementById('js-article-content').innerHTML = "<p>記事IDが指定されていません。</p>";
+        return;
+    }
+
+    // 2. 全データから該当する記事を探す
+    let allGuides = [];
+    if (typeof aiGuideData !== 'undefined') allGuides = [...allGuides, ...aiGuideData];
+    if (typeof guideArticles !== 'undefined') allGuides = [...allGuides, ...guideArticles];
+
+    // IDは文字列または数値の可能性があるため緩く比較 (==)
+    const article = allGuides.find(g => g.id == id);
+
+    // 3. 画面に表示
+    if (article) {
+        document.title = article.title + " - 攻略Wiki";
+        document.getElementById('js-cat-label').textContent = article.category;
+        document.getElementById('js-article-title').textContent = article.title;
+        document.getElementById('js-article-date').textContent = article.date;
+        document.getElementById('js-article-content').innerHTML = article.content;
+        
+        if(article.img) {
+            const img = document.getElementById('js-article-img');
+            img.src = article.img;
+            img.style.display = 'block';
+        }
+    } else {
+        document.getElementById('js-article-title').textContent = "記事が見つかりません";
+        document.getElementById('js-article-content').innerHTML = "<p>削除されたか、URLが間違っています。</p>";
+    }
+});
+</script>
+
+</body>
+</html>

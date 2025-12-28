@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>haikyu.com 編集部システム</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#000;">
+
+<div class="admin-panel">
+    <h1 style="border-bottom: 2px solid #0f0; padding-bottom:10px;">SYSTEM CONSOLE: HAIKYU-AI</h1>
+    <p>仮想AI記者による記事自動生成システム</p>
+
+    <div style="margin: 20px 0;">
+        <button class="gen-btn" onclick="runGenerator(1)">記事を1件生成</button>
+        <button class="gen-btn" onclick="runGenerator(5)">5件一気に生成</button>
+        <button class="gen-btn" style="background:red; color:white;" onclick="resetArticles()">全データ削除</button>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <a href="index.html" style="color:#0f0; text-decoration:underline;">➡ サイトトップを確認する</a>
+    </div>
+
+    <div>System Log:</div>
+    <div class="log-window" id="console-log">
+        > System Ready...<br>
+        > Waiting for command...
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/generator.js"></script>
+<script>
+    function runGenerator(num) {
+        const log = document.getElementById('console-log');
+        log.innerHTML += `> Generating ${num} articles...<br>`;
+        
+        const articles = generateAutoArticle(num);
+        
+        articles.forEach(a => {
+            log.innerHTML += `> [CREATED] ${a.title}<br>`;
+        });
+        
+        log.innerHTML += `> Done. Data saved to LocalStorage.<br>`;
+        log.scrollTop = log.scrollHeight; // スクロール下へ
+    }
+</script>
+
+</body>
+</html>

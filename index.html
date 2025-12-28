@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>haikyu.com - ハイキュー!! ファンポータル</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+    <div class="ticker">
+        【速報】春高バレー宮城県代表決定戦、烏野高校が白鳥沢学園を破り全国へ！ | 音駒高校、東京都代表決定戦で粘りの勝利 | 梟谷学園、木兎絶好調でストレート勝ち
+    </div>
+</div>
+
+<div class="area-nav">
+    <span>北海道</span> <span>東北</span> <span>関東</span> <span>中部</span> <span>近畿</span> <span>中国・四国</span> <span>九州・沖縄</span>
+</div>
+
+<div class="wrapper">
+    <div class="col-left">
+        <div class="logo-area">
+            <h1 style="font-size:24px; margin:0;">haikyu.com</h1>
+            <div style="font-size:10px; letter-spacing:2px;">OFFICIAL FAN PORTAL</div>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">メインメニュー</div>
+            <a href="index.html" class="side-link" style="font-weight:bold; color:#f60;">🏠 トップページ</a>
+            <a href="timeline/index.html" class="side-link">📱 Timeline (X)</a>
+            <a href="game/index.html" class="side-link">🎮 ゲーム攻略 (FLY HIGH)</a>
+            <a href="database/player.html" class="side-link">🏐 選手名鑑 (Pro)</a>
+            <a href="match/index.html" class="side-link">📷 試合速報</a>
+            <a href="quote/index.html" class="side-link">💬 名台詞集</a>
+        </div>
+
+        <div class="side-menu">
+            <div class="side-header">参加高校ステータス</div>
+            <div id="js-status-box" style="display:flex; flex-wrap:wrap; gap:5px; padding:5px; background:#f9f9f9;"></div>
+        </div>
+        
+        <div class="ad-box">
+            <img src="https://placehold.co/200x200/2c4a8d/fff?text=FLY+HIGH" style="width:100%;">
+            <div style="font-size:10px; margin-top:5px;">[PR] ハイキュー!! FLY HIGH 好評配信中</div>
+        </div>
+    </div>
+
+    <div class="col-center">
+        
+        <div class="dashboard-area">
+            <div class="widget-box time-weather-box">
+                <div id="js-clock" class="digital-clock">00:00:00</div>
+                <div class="weather-row">
+                    <div class="weather-item">
+                        <span class="weather-label">仙台(聖地)</span>
+                        <span id="weather-sendai">取得中...</span>
+                    </div>
+                    <div style="width:1px; background:#ddd; height:20px;"></div>
+                    <div class="weather-item">
+                        <span class="weather-label">東京(開催地)</span>
+                        <span id="weather-tokyo">取得中...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-box wisdom-box">
+                <div class="wisdom-title">💡 今日のバレーの知恵</div>
+                <div id="js-wisdom-text" class="wisdom-text">
+                    「ボールを落とした方が負ける、単純だろ？」
+                </div>
+                <button class="wisdom-btn" onclick="showRandomWisdom()">別の知恵を見る</button>
+            </div>
+        </div>
+
+        <div class="side-menu">
+            <div class="news-tabs">
+                <div class="news-tab active" data-tab="main">主要ニュース</div>
+                <div class="news-tab" data-tab="anime">アニメ情報</div>
+                <div class="news-tab" data-tab="goods">グッズ</div>
+            </div>
+            <div id="js-news-list"></div>
+            <div style="text-align:right; padding:5px;">
+                <a href="#" style="font-size:11px;">ニュース一覧へ &gt;</a>
+            </div>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">注目のキーワード</div>
+            <div id="js-keyword-list" style="padding:10px; display:flex; flex-wrap:wrap;"></div>
+        </div>
+    </div>
+
+    <div class="col-right">
+        <div class="bakusai-countdown">
+            <div class="cnt-content">
+                <div class="cnt-title">春高バレー開幕</div>
+                <div class="cnt-subtitle">COUNT DOWN</div>
+                <div class="cnt-timer-row">
+                    <div class="cnt-box"><div class="cnt-num" id="cd-days">00</div><div class="cnt-label">DAYS</div></div>
+                    <div class="cnt-box"><div class="cnt-num" id="cd-hours">00</div><div class="cnt-label">HOURS</div></div>
+                    <div class="cnt-box"><div class="cnt-num" id="cd-min">00</div><div class="cnt-label">MIN</div></div>
+                    <div class="cnt-box"><div class="cnt-num" id="cd-sec">00</div><div class="cnt-label">SEC</div></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">V.LEAGUE 順位表</div>
+            <div id="js-vleague-rank" style="padding:0;"></div>
+        </div>
+        
+        <div class="side-menu">
+            <div class="side-header">公式X (Twitter)</div>
+            <div style="padding:10px; font-size:11px;">
+                <b>ハイキュー!!.com</b> @haikyu_com<br>
+                【重要】サーバーメンテナンスのお知らせ<br>
+                12/30 2:00〜4:00の間、メンテナンスを行います。<br>
+                <span style="color:#999;">2時間前</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ai_news.js"></script>
+<script src="js/wisdom_data.js"></script> <script src="js/main.js"></script>
+</body>
+</html>
